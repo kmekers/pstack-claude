@@ -28,6 +28,16 @@ claude --plugin-dir /path/to/pstack-claude
 
 claude code prefixes plugin commands and agents, so every command here is `/pstack:<name>` and the agents are `pstack:poteto-agent` and `pstack:comment-sicko`.
 
+### in cloud sessions (claude.ai/code)
+
+cloud sessions load a repo's `.claude/` folder but don't install plugins, so copy pstack into the repo instead:
+
+```bash
+node scripts/vendor.mjs /path/to/your-repo
+```
+
+it writes the skills, agents, output style, guide, and a SessionStart hook under `.claude/`, lists every file it wrote in `.claude/pstack-files.txt`, and replaces its previous copy on a re-run. commands in a copied repo drop the `pstack:` prefix, as do the agents (`poteto-agent`) and the output style (`/output-style poteto`). it refuses to overwrite any file it didn't write.
+
 ## get started
 
 two steps:
