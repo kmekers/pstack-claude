@@ -69,9 +69,10 @@ elif raw=$(gh pr list --author "@me" --state all --limit 1000 \
 fi
 [ -s "$prs" ] || echo "[]" > "$prs"
 
-# Transcripts dir: ~/.cursor/projects/<slugified-repo-path>/agent-transcripts.
-slug=$(printf '%s' "$main_wt" | sed 's#^/##; s#/#-#g')
-transcripts="$HOME/.cursor/projects/$slug/agent-transcripts"
+# Transcripts dir: ~/.claude/projects/<repo-path with each / and . as ->, one
+# .jsonl per session, subagent transcripts under <session-id>/subagents/.
+slug=$(printf '%s' "$main_wt" | sed 's#[/.]#-#g')
+transcripts="$HOME/.claude/projects/$slug"
 now=$(date +%s)
 
 echo "# base: $base"
@@ -110,9 +111,13 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 
 	# Most recent chat whose transcript operated in this worktree. Match path
 	# followed by "/" or a quote so glint-482 does not match glint-482-r37.
+	# A session started inside the worktree keeps its own projects folder.
 	last="-"; last_ts=0
-	if [ -d "$transcripts" ]; then
-		f=$(rg -l -e "${wt}/" -e "${wt}\"" "$transcripts" 2>/dev/null \
+	wt_transcripts="$HOME/.claude/projects/$(printf '%s' "$wt" | sed 's#[/.]#-#g')"
+	dirs=(); for d in "$transcripts" "$wt_transcripts"; do [ -d "$d" ] && dirs+=("$d"); done
+	if [ ${#dirs[@]} -gt 0 ]; then
+		f=$({ rg -l -e "${wt}/" -e "${wt}\"" "${dirs[@]}" 2>/dev/null
+			[ -d "$wt_transcripts" ] && find "$wt_transcripts" -name '*.jsonl' 2>/dev/null; } \
 			| xargs stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
 		if [ -n "$f" ]; then last_ts=$(echo "$f" | awk '{print $1}')
 			last=$(fmt_day "$last_ts" 2>/dev/null); fi

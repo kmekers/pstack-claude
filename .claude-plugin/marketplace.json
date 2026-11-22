@@ -1,0 +1,15 @@
+{
+  "name": "pstack-claude",
+  "owner": {
+    "name": "Koen Mekers"
+  },
+  "description": "pstack (by Lauren Tan) ported natively to Claude Code.",
+  "plugins": [
+    {
+      "name": "pstack",
+      "source": "./",
+      "description": "pstack, ported natively to Claude Code: poteto-mode, 22 playbooks, arena, swarm, interrogate, unslop, and 25 engineering principles.",
+      "category": "developer-tools"
+    }
+  ]
+}

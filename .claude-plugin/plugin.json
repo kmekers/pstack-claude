@@ -1,0 +1,12 @@
+{
+  "name": "pstack",
+  "displayName": "pstack for Claude Code",
+  "version": "0.15.46-claude.1",
+  "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence. native Claude Code port.",
+  "author": {
+    "name": "Lauren Tan (pstack); Claude Code port by Koen Mekers"
+  },
+  "homepage": "https://github.com/cursor/plugins/tree/main/pstack",
+  "license": "MIT",
+  "keywords": ["pstack", "poteto-mode", "workflow", "principles", "subagents", "unslop", "claude-code"]
+}
