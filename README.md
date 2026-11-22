@@ -13,7 +13,7 @@ the skills, playbooks, and principles are poteto's. what changed in the port, an
 ## install
 
 ```bash
-/plugin marketplace add <owner>/pstack-claude
+/plugin marketplace add kmekers/pstack-claude
 ```
 
 ```bash

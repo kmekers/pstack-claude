@@ -35,7 +35,7 @@ When the model rule is missing and it matters, ask whether the user wants to pic
 
 ## Get set up
 
-1. Install with `/plugin marketplace add <owner>/pstack-claude`, naming the GitHub owner that hosts this port, then `/plugin install pstack@pstack-claude`. Each command takes a `pstack:` prefix, such as `/pstack:poteto-mode`.
+1. Install with `/plugin marketplace add kmekers/pstack-claude` then `/plugin install pstack@pstack-claude`. Each command takes a `pstack:` prefix, such as `/pstack:poteto-mode`.
 2. Run [`/pstack:setup-pstack`](../setup-pstack/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes the rule `~/.claude/rules/pstack-models.md`. The rule applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/pstack:poteto-mode`, a goal, and a check that can pass or fail.
 
